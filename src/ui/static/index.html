@@ -1,0 +1,28 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <title>AtomicEdge — SIMULATION MODE (NET PnL)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <style>
+    body {font-family: system-ui, sans-serif; margin: 24px;}
+    .badge {background:#111;color:#0f0;padding:4px 8px;border-radius:6px}
+    #pnl {margin-top:8px;font-weight:bold;}
+  </style>
+</head>
+<body>
+  <h1>AtomicEdge <span class="badge">SIMULATION + JITO TIP MODEL</span></h1>
+  <div id="pnl">NET PnL loading…</div>
+
+  <script>
+    async function tick(){
+      const r = await fetch('/api/status');
+      const s = await r.json();
+      document.getElementById('pnl').innerText =
+        `Mode: ${s.mode} | NET Cumulative PnL: ${Number(s.cum_pnl_sol).toFixed(6)} SOL ($${Number(s.cum_pnl_usd).toFixed(2)})`;
+    }
+    setInterval(tick, 1000);
+    tick();
+  </script>
+</body>
+</html>
